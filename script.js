@@ -4,13 +4,11 @@ function App() {
   const [todos, setTodos] = useState([]);
   const [input, setInput] = useState('');
 
-  // Load from LocalStorage on mount
   useEffect(() => {
     const stored = localStorage.getItem('todos');
     if (stored) setTodos(JSON.parse(stored));
   }, []);
 
-  // Save to LocalStorage whenever todos change
   useEffect(() => {
     localStorage.setItem('todos', JSON.stringify(todos));
   }, [todos]);
@@ -34,32 +32,32 @@ function App() {
 
   return (
     <div className="app">
-      <h1>🚀 My Todo App</h1>
+      <h1>📜 Somya's Notebook</h1>
       <div className="input-group">
         <input
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder="Add a new task..."
+          placeholder="✍️ Write your goal here..."
           onKeyPress={(e) => e.key === 'Enter' && addTodo()}
         />
         <button onClick={addTodo}>Add</button>
       </div>
       {todos.length === 0 ? (
-        <p className="empty">No tasks yet. Add one above! 🎉</p>
+        <p className="empty">Your notebook is empty! Start writing goals ✨</p>
       ) : (
         <ul>
           {todos.map(todo => (
             <li key={todo.id} className={`todo-item ${todo.completed ? 'completed' : ''}`}>
-              <span onClick={() => toggleTodo(todo.id)} style={{flex:1, cursor:'pointer'}}>
+              <span onClick={() => toggleTodo(todo.id)}>
                 {todo.text}
               </span>
-              <button onClick={() => deleteTodo(todo.id)}>Delete</button>
+              <button onClick={() => deleteTodo(todo.id)}>✕</button>
             </li>
           ))}
         </ul>
       )}
-      <p style={{textAlign:'center', color:'#666', marginTop:'20px'}}>
-        {todos.filter(t => t.completed).length}/{todos.length} completed
+      <p className="stats">
+        {todos.filter(t => t.completed).length}/{todos.length} goals completed ✨
       </p>
     </div>
   );
